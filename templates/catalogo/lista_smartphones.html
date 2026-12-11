@@ -1,0 +1,46 @@
+{% extends "catalogo/base.html" %}
+
+{% block title %}Smartphones | SmartTech{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <h1 class="mb-2">Encontre seu próximo smartphone</h1>
+    <p class="text-secondary mb-4">Confira os aparelhos disponíveis em nosso catálogo.</p>
+
+    <div class="row g-4">
+        {% for smartphone in smartphones %}
+        <div class="col-sm-6 col-lg-4 col-xl-3">
+            <article class="card h-100 shadow-sm">
+                <div class="product-image bg-body-tertiary">
+                    {% if smartphone.imagem %}
+                        <img src="{{ smartphone.imagem.url }}" alt="{{ smartphone }}" loading="lazy">
+                    {% elif smartphone.imagem_url %}
+                        <img src="{{ smartphone.imagem_url }}" alt="{{ smartphone }}" loading="lazy">
+                    {% else %}
+                        <div class="placeholder-product">
+                            <span class="small text-uppercase">SmartTech</span>
+                            <span class="h4">{{ smartphone.modelo }}</span>
+                            <span>{{ smartphone.get_marca_display }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <p class="small text-secondary mb-1">{{ smartphone.get_marca_display }}</p>
+                    <h2 class="h5">{{ smartphone.modelo }}</h2>
+                    {% if smartphone.armazenamento %}<p class="text-secondary">{{ smartphone.armazenamento }}</p>{% endif %}
+                    <p class="fw-bold mt-auto">R$ {{ smartphone.preco }}</p>
+                    <a class="btn btn-primary" href="{{ smartphone.get_absolute_url }}">Ver produto</a>
+                </div>
+            </article>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                O catálogo ainda está vazio. Cadastre smartphones pelo painel administrativo.
+                <a href="{% url 'admin:index' %}">Acessar o admin</a>.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

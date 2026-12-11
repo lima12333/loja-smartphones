@@ -1,0 +1,19 @@
+{% extends "catalogo/base.html" %}
+
+{% block title %}Quem somos | SmartTech{% endblock %}
+
+{% block content %}
+<section class="bg-body-tertiary">
+    <div class="container py-5">
+        <p class="text-uppercase text-primary fw-semibold small mb-3">Nossa história</p>
+        <h1 class="display-5 fw-bold">Tecnologia para o seu dia a dia.</h1>
+        <p class="lead mb-0">A SmartTech é uma loja fictícia criada para um projeto educacional.</p>
+    </div>
+</section>
+<section class="container py-5">
+    <h2 class="h3">Quem somos</h2>
+    <p>A SmartTech apresenta um catálogo demonstrativo de smartphones de diferentes marcas.</p>
+    <p>Este projeto foi desenvolvido para demonstrar como Django organiza dados e páginas, enquanto Bootstrap ajuda a estruturar a interface.</p>
+    <a class="btn btn-primary mt-3" href="{% url 'catalogo:lista' %}">Conhecer os smartphones</a>
+</section>
+{% endblock %}

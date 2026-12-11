@@ -1,0 +1,26 @@
+{% extends "catalogo/base.html" %}
+
+{% block title %}Política de trocas | SmartTech{% endblock %}
+
+{% block content %}
+<section class="bg-body-tertiary">
+    <div class="container py-5">
+        <p class="text-uppercase text-primary fw-semibold small mb-3">Informações</p>
+        <h1 class="display-5 fw-bold">Política de trocas</h1>
+        <p class="lead mb-0">Informações sobre trocas e devoluções.</p>
+    </div>
+</section>
+<section class="container py-5">
+    <div class="alert alert-info">
+        <strong>Esta loja é uma demonstração educacional.</strong>
+        Não são realizadas vendas, entregas, devoluções ou trocas por este site.
+    </div>
+    <h2 class="h4 mt-4">1. Solicitação de troca</h2>
+    <p>Em uma loja real, o cliente deve entrar em contato com o atendimento e informar os dados do pedido e do produto.</p>
+    <h2 class="h4 mt-4">2. Condições do produto</h2>
+    <p>Os critérios e procedimentos devem ser informados pela loja antes da compra.</p>
+    <h2 class="h4 mt-4">3. Prazos e reembolso</h2>
+    <p>Os prazos e procedimentos dependem das regras aplicáveis ao estabelecimento e da legislação vigente.</p>
+    <a class="btn btn-outline-primary mt-3" href="{% url 'catalogo:lista' %}">&larr; Voltar ao catálogo</a>
+</section>
+{% endblock %}

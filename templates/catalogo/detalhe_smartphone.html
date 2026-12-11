@@ -1,0 +1,36 @@
+{% extends "catalogo/base.html" %}
+
+{% block title %}{{ smartphone.modelo }} | SmartTech{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <a href="{% url 'catalogo:lista' %}">&larr; Voltar ao catálogo</a>
+    <div class="row align-items-center g-4 mt-2">
+        <div class="col-md-5">
+            <div class="product-detail-image bg-body-tertiary rounded">
+                {% if smartphone.imagem %}
+                    <img src="{{ smartphone.imagem.url }}" alt="Imagem de {{ smartphone }}">
+                {% elif smartphone.imagem_url %}
+                    <img src="{{ smartphone.imagem_url }}" alt="Imagem de {{ smartphone }}">
+                {% else %}
+                    <div class="placeholder-product">
+                        <span class="h3">{{ smartphone.modelo }}</span>
+                        <span>{{ smartphone.get_marca_display }}</span>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-md-7">
+            <p class="text-secondary mb-1">{{ smartphone.get_marca_display }}</p>
+            <h1>{{ smartphone.modelo }}</h1>
+            {% if smartphone.armazenamento %}<p>{{ smartphone.armazenamento }}</p>{% endif %}
+            <p>{{ smartphone.descricao }}</p>
+            <p class="fs-3 fw-bold">R$ {{ smartphone.preco }}</p>
+            <div class="alert alert-info">
+                Demonstração didática. Este botão não realiza pagamentos nem cria pedidos.
+            </div>
+            <button class="btn btn-primary" type="button" disabled>Compra demonstrativa</button>
+        </div>
+    </div>
+</section>
+{% endblock %}
